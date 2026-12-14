@@ -1,0 +1,100 @@
+/*题目
+ *编写一个 C 程序，输入 10 个整数，将其中的小的数与第 1 个数对换，把最大的数与最后一个数对换。要求编写 3 个函数：① 输入 10 个数；② 进行处理；③ 输出 10 个数。本章要求必须使用指针方法处理。函数要求：必须定义并使用以下三个函数：
+ *void input(int *number);：接收数组首地址，循环读入 10 个整数。
+ *void max_min_value(int *number);：接收数组首地址，完成最小值与第一个数、最大值与最后一个数的交换。
+ *void output(int *number);：接收数组首地址，输出处理后的 10 个整数。
+ *指针处理：在 max_min_value 函数中，要求使用指针变量（如 int max, min, p;）来遍历数组和定位极值，不要直接使用数组下标操作。
+ */
+
+ /*思路
+  *input循环输入数组
+  *max_min_value用*max,*min指向最大值和最小值，再交换值
+  *output循环输出数组
+  */
+
+/*易错点
+ *循环输入的时候地址是number+i
+ *定义的是最大值和最小值的指针，让它们指向最大值和最小值，
+ *打擂台交换的是指针存放的地址（目的：找到最大值和最小值）
+ *2次值交换之间要判断原来最大值是否是数组首元素，若是，则经过最小值交换后，首元素存的是最小值，最大值去了最小值指针指向的地址，所以要更新最大值指向
+ *循环输出要用if(i>0)打印空格，再输出
+ *在输出循环外打印\n
+ */
+
+ /*复杂度
+  *time:O(n)
+  *space:O(n)
+  */
+
+#include <stdio.h>
+
+void input(int *number);
+void max_min_value(int *number);
+void output(int *number);
+
+int main()
+{
+  int a[10];
+  
+  input(a);
+  max_min_value(a);
+  output(a);
+  
+  return 0;
+}
+
+void input(int *number)
+{
+  for(int i=0 ; i < 10; i++)
+  {  	
+    scanf("%d",number+i);
+  }  
+}
+
+void max_min_value(int *number)
+{
+ int *max,*min,*i;
+ int temp;
+  
+ max=min=number;
+ 
+ for(i=number+1;i < number+10;i++)
+ {
+   if(*i < *min)
+   {
+     min=i;
+   }
+
+   if(*i > *max)
+   {
+     max=i;
+   }
+ }
+   
+   temp=*number;
+   *number=*min;
+   *min=temp;
+  
+   if(max==number)
+   {
+     max=min;
+   }
+  
+   temp=*(number+9);
+   *(number+9)=*max;
+   *max=temp;
+}
+	
+void output(int *number)
+{
+  for(int i=0;i < 10;i++)
+  {
+    if(i > 0)
+    {  
+      printf(" ");
+    }
+    
+  printf("%d",*(number+i));
+  }
+  printf("\n");
+}
