@@ -1,0 +1,79 @@
+/*题目
+ *编写一个 C 程序，有一字符串，包含 n 个字符。要求编写一个函数，将此字符串中从第 m 个字符开始的全部字符复制成为另一个字符串。要求必须使用指针方法处理。函数要求：必须定义并使用函数 void copystr(char *p1, char *p2, int m)。p1 指向源字符串，p2 指向目标字符串，m 为起始复制的字符位置（从 1 开始计数）。在函数内部使用指针移动和循环赋值，完成字符串的复制，并确保在目标字符串末尾添加结束符 '\0'。
+ *主函数要求：在主函数中完成源字符串和整数 m 的输入。判断 m 是否合法（即 m 是否大于字符串长度），若合法则调用 copystr 函数并输出结果；若不合法，则输出 input error!
+ */
+
+/*思路
+ *主函数用fgets输入源字符串，复制起点数m
+ *用strlen量字符串长度，剪切掉\n,更新len长度
+ *判断m值的合理性
+ *copystr先让指针指向复制起点
+ *用while循环判断源字符串未到终点
+ *复制复制起点的字符
+ *指针自增
+ */
+
+/*易错点
+ *剪切掉\n的时候要更新len的值，因为长度-1了
+ *比较m和len的大小时，要对m进行强制类型转换（size_t)m
+ *copystr更新指针的时候，p1=p1+m-1(数组下标是从0开始的)
+ *确保目标字符串末尾添加结束符\0,防止输出越界
+ */
+
+/*复杂度
+ *时间：O(n)
+ *空间：O(1)
+ */
+
+#include <stdio.h>
+#include <string.h>
+
+void copystr(char *p1,char *p2,int m);
+
+int main(void)
+{
+  char str1[82],str2[82];
+  int m;
+  size_t len;
+  
+  if(fgets(str1,sizeof(str1),stdin) == NULL)
+    return 1;
+  
+  len=strlen(str1);
+  
+  if(len > 0 && str1[len-1] == '\n')
+  {
+    str1[len-1]='\0';
+    len-=1;
+  }
+  
+  
+  scanf("%d",&m);
+  
+  if(m>=1 && (size_t)m <= len)
+  {
+    copystr(str1,str2,m);
+    printf("%s",str2);
+  }
+  else
+  {
+    printf("input error!");
+  }
+  return 0;
+}
+
+void copystr(char *p1,char *p2,int m)
+{
+  p1=p1+m-1;
+  
+  while(*p1 != '\0')
+  {
+    *p2=*p1;
+    p1++;
+    p2++;
+  }
+  *p2='\0';
+}
+ 
+  
+
