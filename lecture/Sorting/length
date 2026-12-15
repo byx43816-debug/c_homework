@@ -1,0 +1,42 @@
+/*编写一个 C 程序，要求编写一个函数，求一个字符串的长度。在主函数中输入字符串，调用该函数并输出其长度。要求必须使用指针方法处理。函数要求：必须定义并使用函数 int length(char *p)。该函数接收一个字符指针 p。函数内部通过移动指针 p，判断其指向的字符是否为结束符 '\0' 来计算长度，并返回该整数。
+ *主函数要求：在主函数中输入一个字符串，调用 length 函数，并直接输出长度值
+ */
+
+/*思路
+ *主函数输入字符串，调用函数，打印长度
+ *length函数移动指针量长度
+ */
+
+/*易错点
+ *打印的时候，打印的值为length函数的返回值，即调用一次length(str)
+ *length函数for循环条件可以写成*p!='\0'
+ *length函数返回值为字符长度（int型整数）
+ */
+
+/*复杂度
+ *时间：O(n)
+ *空间：O(1)
+ */
+
+#include <stdio.h>
+
+int length (char *p);
+
+int main ()
+{
+  char str[81];
+  scanf ("%s",str);
+  length (str);
+  printf("%d",length(str));
+  return 0;
+}
+
+int length (char *p)
+{
+  int i;
+  for (i = 0;*p!='\0';i++)
+  {
+      p++;
+  }
+  return i;
+} 
