@@ -1,0 +1,79 @@
+/*编写一个 C 程序，写一个函数，将一个 3×3 的整型矩阵转置。要求必须使用指针方法处理。
+ *函数要求：必须定义并使用函数 void move(int *pointer)。pointer 接收二维数组首元素（a[0][0]）的地址。在函数内部，不能使用二维数组下标 a[i][j] 的写法，必须通过一维指针的运算 来访问和交换元素，完成矩阵的原地转置。
+ *主函数要求：在主函数中定义一个 3×3 的二维数组并读入数据，将数组首地址传给 move 函数，最后输出转置后的矩阵
+ */
+
+ /*思路
+  *主函数两层循环输入输出二维数组
+  *move函数两层循环原地转置矩阵
+  */
+
+/*易错点
+ *循环输出带空格，用模板
+  for(i=0;i<n;i++)
+   {
+     if(i>0)
+        printf(" ");
+
+     printf("%d",a[i]);
+   }
+ *在每一行输入完成后要打印换行符\n
+ *move函数第二层循环从j=i+1开始（因为一共只要交换3对，对角线元素不交换
+ *要把值赋给temp,而不是指针里面存的地址
+ *交换公式：a[i][j]=a[j][i]
+ *a[i][j]=*pointer+3*i+j
+ *a[j][i]=*pointer+i+3*j
+ */
+
+ /*复杂度
+  *时间：O(n^2)
+  *空间：O(1)
+  */
+
+#include <stdio.h>
+
+void move(int *pointer);
+  
+int main()
+{
+  int a[3][3];
+  int i,j;
+  
+  for(i=0;i<3;i++)
+    for(j=0;j<3;j++)
+    {
+      scanf("%d",&a[i][j]);
+    }
+  
+  move(&a[0][0]);
+  
+  for(i=0;i<3;i++)
+  {
+    for(j=0;j<3;j++)
+    {
+      if(j>0)
+      {
+        printf(" ");
+      }
+      
+      printf("%d",a[i][j]);
+    }
+    
+    printf("\n");
+  }
+  
+  return 0;
+}
+
+void move(int *pointer)
+{
+  int i,j,temp;
+  
+  for(i=0;i<3;i++)
+    for(j=i+1;j<3;j++)
+    {
+      temp=*(pointer+3*i+j);
+      *(pointer+3*i+j)=*(pointer+i+3*j);
+      *(pointer+i+3*j)=temp;
+    }
+}
